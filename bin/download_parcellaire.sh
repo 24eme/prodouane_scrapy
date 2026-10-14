@@ -19,7 +19,7 @@ if ! test "$PRODOUANE_USER" || ! test "$PRODOUANE_PASS"; then
 	exit 3
 fi
 
-rm -f "documents/parcellaire-${cvi}.csv"
+rm -f "./documents/parcellaire-${cvi}.csv"* "./documents/parcellaire-${cvi}-accueil.html"* "./documents/parcellaire-${cvi}-parcellaire.html"*  "./documents/parcellaire-${cvi}-parcellaire.pdf"* "documents/cadastre-${cvi}-parcelles.json"*
 
 CVI="$cvi" PRODOUANE_USER="$PRODOUANE_USER" PRODOUANE_PASS="$PRODOUANE_PASS" node puppeteer_scrapping/prodouane_parcellaire.js
 
@@ -45,7 +45,10 @@ fi
 
 if test -f "documents/parcellaire-${cvi}.csv"; then
 	python posttraitement/parcellaire_csv_to_geojson.py ${cvi}
-else
+fi
+
+if ! test -f "documents/parcellaire-${cvi}.csv" || ! test -f "documents/parcellaire-${cvi}-accueil.html" || ! test -f "documents/parcellaire-${cvi}-parcellaire.html" || ! test -f "documents/parcellaire-${cvi}-parcellaire.pdf" || ! test -f "documents/cadastre-${cvi}-parcelles.json" ; then
+	rename 's/(\..*)/$1.error/' "documents/parcellaire-${cvi}.csv" "./documents/parcellaire-${cvi}-accueil.html" "./documents/parcellaire-${cvi}-parcellaire.html"  "./documents/parcellaire-${cvi}-parcellaire.pdf" "documents/cadastre-${cvi}-parcelles.json"
 	echo "Échec du scraping"
 	exit 4
 fi
