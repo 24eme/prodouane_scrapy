@@ -78,6 +78,7 @@ const fs = require('fs');
       console.log("");
       console.log('FAILED !! ERREUR DE CVI');
       await prodouane.close();
+      process.exit(255);
       return;
     }
 
@@ -154,8 +155,12 @@ const fs = require('fs');
 
     await page.waitForTimeout(250);
 
-    await page.click('#formGetFdc\\:linkGetPdfFicheDeCompte')
-              .then(() => prodouane.log("Click sur le lien téléchargement"))
+
+
+    setTimeout(() => {
+      page.click('#formGetFdc\\:linkGetPdfFicheDeCompte')
+        .then(() => prodouane.log("Click sur le lien téléchargement"));
+    }, 200);
 
     var pdf_filename = '';
     await page.waitForResponse((response) => {
