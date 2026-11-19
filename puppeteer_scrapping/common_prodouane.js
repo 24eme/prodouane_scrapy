@@ -55,15 +55,19 @@ exports.openpage_and_login = async function () {
     if (exports.loadCookie(page)) {
         var logged_OK = false;
         this.log("PORTAIL_VITI cookie connexion");
-        page.goto(baseURL+"/service-en-ligne/redirection/PORTAIL_VITI");
+        page.goto(baseURL+"/mon-espace-personnel");
         await page.waitForResponse( async (response) => {
             if (response.status() == 403) {
-                if (response.url().match('redirection/PORTAIL_VITI')) {
+                if (response.url().match('mon-espace-personnel')) {
                     logged_OK = true;
                     return true;
                 }
             }
             if (response.status() == 200) {
+                if (response.url().match('mon-espace-personnel')) {
+                    logged_OK = true;
+                    return true;
+                }
                 if (response.url().match('connexion.douane.gouv.fr')) {
                     return true;
                 }
@@ -77,10 +81,10 @@ exports.openpage_and_login = async function () {
         if (logged_OK) {
             this.log("Cookie loaded: OK");
             await page.waitForTimeout(250);
-            await page.goto(baseURL+"/service-en-ligne/redirection/PORTAIL_VITI");
-            this.log("Redirect PORTAIL_VITI");
-            await page.waitForSelector('.btn-primary');
-            await page.waitForSelector("form");
+            await page.goto(baseURL+"/mon-espace-personnel");
+            this.log("Redirect mon espace");
+            await page.waitForSelector('.fr-grid-row--gutters');
+            await page.waitForSelector("h1");
             this.log("Portail VITI: OK");
             return page;
         }
@@ -110,7 +114,7 @@ exports.openpage_and_login = async function () {
     }
 
     await page.goto(baseURL+"/");
-    await page.waitForSelector('.marqueDouane');
+    await page.waitForSelector('.fr-tile__content');
 
     const meteo = await page.$$('.descriptionMeteo');
     if (meteo.length) {
@@ -118,7 +122,7 @@ exports.openpage_and_login = async function () {
       throw new Error('Portail de la douane inaccessible')
     }
 
-    await page.goto(baseURL+"/service-en-ligne/redirection/PORTAIL_VITI");
+    await page.goto(baseURL+"/mon-espace-personnel");
     this.log("Redirection OK");
 
     await page.waitForSelector('.btn-primary');
