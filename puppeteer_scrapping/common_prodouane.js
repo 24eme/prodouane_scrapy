@@ -81,10 +81,10 @@ exports.openpage_and_login = async function () {
         if (logged_OK) {
             this.log("Cookie loaded: OK");
             await page.waitForTimeout(250);
-            await page.goto(baseURL+"/mon-espace-personnel");
-            this.log("Redirect mon espace");
-            await page.waitForSelector('.fr-grid-row--gutters');
-            await page.waitForSelector("h1");
+            await page.goto(baseURL+"/services-en-ligne/redirection/PORTAIL_VITI");
+            this.log("Redirect PORTAIL_VITI");
+            await page.waitForSelector('.btn-primary');
+            await page.waitForSelector("form");
             this.log("Portail VITI: OK");
             return page;
         }
@@ -122,7 +122,7 @@ exports.openpage_and_login = async function () {
       throw new Error('Portail de la douane inaccessible')
     }
 
-    await page.goto(baseURL+"/mon-espace-personnel");
+    await page.goto(baseURL+"/services-en-ligne/redirection/PORTAIL_VITI");
     this.log("Redirection OK");
 
     await page.waitForSelector('.btn-primary');
