@@ -20,8 +20,9 @@ if ! test "$cvi" ; then
 	exit 2;
 fi
 
+rm -f ./documents/dr-"$annee"*"$cvi"* ./documents/recolte-"$annee"*"$cvi"* ./documents/production-"$annee"*"$cvi"*
+
 if test "$type" = "dr" && test $annee -lt 2025 ; then
-  rm ./documents/dr-"$annee"*"$cvi"*
   PRODOUANE_USER="$PRODOUANE_USER" PRODOUANE_PASS="$PRODOUANE_PASS" CVI="$cvi" PRODOUANE_ANNEE="$annee" scrapy crawl "$type"
 elif test "$type" = "sv11" && test $annee -lt 2022 ; then
   PRODOUANE_USER="$PRODOUANE_USER" PRODOUANE_PASS="$PRODOUANE_PASS" CVI="$cvi" PRODOUANE_ANNEE="$annee" scrapy crawl "$type"
